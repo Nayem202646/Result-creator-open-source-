@@ -28,7 +28,8 @@ export default {
       })).filter(item => item.parts[0].text.trim());
       if (!messages.length || messages[messages.length-1].role !== "user")
         return reply({error:"The last message must be from the user."},400,origin);
-      const model = env.GEMINI_MODEL || "gemini-2.5-flash";
+      const model = env.GEMINI_MODEL;
+      if (!model) return reply({error:"Backend is missing GEMINI_MODEL. Set a currently supported Gemini model in Worker variables."},503,origin);
       const endpoint = "https://generativelanguage.googleapis.com/v1beta/models/" +
         encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(env.GEMINI_API_KEY);
       const upstream = await fetch(endpoint,{
