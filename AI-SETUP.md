@@ -11,7 +11,7 @@ Create a key at https://aistudio.google.com/app/apikey. Keep it private. Never p
 3. In Worker Settings → Variables and Secrets, add:
    - GEMINI_API_KEY as a Secret (paste your Google AI Studio key).
    - ALLOWED_ORIGIN as a plain variable: https://csit-12a08.web.app
-   - GEMINI_MODEL as a plain variable: gemini-2.5-flash (optional).
+   - GEMINI_MODEL as a plain variable: choose a currently supported model shown in Google AI Studio for your account and region. This is required.
 4. Deploy again. Test https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev/health.
 
 ## 3. Connect frontend
